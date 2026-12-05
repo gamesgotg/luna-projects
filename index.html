@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="Luna Projects — независимые цифровые продукты. Luna AI и Luna Bank.">
+<title>Luna Projects — Digital products</title>
+<style>
+:root{--bg:#050505;--surface:#0b0b0b;--surface2:#111;--white:#f4f4f1;--muted:#929292;--line:#252525;--green:#c4ff4d;--max:1200px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 80px));margin:auto}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(5,5,5,.88);backdrop-filter:blur(16px);z-index:30}
+.brand{font-size:15px;font-weight:800;letter-spacing:-.04em;display:flex;align-items:center;gap:11px}.brand-icon{width:27px;height:27px;border:1px solid #eee;display:grid;place-items:center;font:17px Georgia}
+nav{display:flex;gap:30px;font:10px ui-monospace,monospace;letter-spacing:.08em;color:#aaa}nav a:hover,.footer a:hover{color:var(--green)}
+.head-right{display:flex;align-items:center;gap:16px}.system{font:9px ui-monospace,monospace;color:#a6b69a;letter-spacing:.08em;display:flex;align-items:center;gap:8px}.system:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #c4ff4d}
+.head-cta{font:10px ui-monospace,monospace;border:1px solid #555;padding:11px 14px;transition:.2s}.head-cta:hover{background:#eee;color:#050505}
+.hero{min-height:660px;display:grid;grid-template-columns:1fr 1fr;align-items:center;border-bottom:1px solid var(--line);position:relative}
+.hero-copy{padding:90px 0;position:relative;z-index:2}.eyebrow{font:10px ui-monospace,monospace;color:#aaa;letter-spacing:.17em;text-transform:uppercase;display:flex;gap:12px;align-items:center}.eyebrow:before{content:"";width:23px;height:1px;background:var(--green)}
+h1{font-size:clamp(54px,7vw,94px);line-height:.91;letter-spacing:-.085em;margin:28px 0 24px;font-weight:750}h1 .pixel{font-family:ui-monospace,monospace;font-size:.79em;letter-spacing:-.105em}h1 .outline{color:transparent;-webkit-text-stroke:1px #e8e8e8}
+.hero-copy p{font-size:14px;line-height:1.85;color:#999;max-width:440px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}.btn{height:46px;padding:0 17px;display:inline-flex;align-items:center;gap:24px;font:10px ui-monospace,monospace;letter-spacing:.04em;border:1px solid #555;transition:background .25s,color .25s,transform .25s}.btn:hover{transform:translateY(-3px)}.btn.light{background:#f1f1ef;color:#050505;border-color:#f1f1ef}.btn.light:hover{background:var(--green);border-color:var(--green)}.btn.dark:hover{border-color:#eee;background:#111}
+.hero-visual{height:520px;position:relative;display:grid;place-items:center;overflow:hidden}.visual-frame{position:absolute;inset:30px 0 30px 25px;border:1px solid #242424;background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(255,255,255,.025) 8px 9px)}
+.visual-label{position:absolute;top:50px;left:48px;font:9px ui-monospace,monospace;color:#8c8c8c;letter-spacing:.1em}.visual-status{position:absolute;right:26px;top:49px;color:var(--green);font:9px ui-monospace,monospace;letter-spacing:.08em}
+.dotfield{width:min(90%,500px);height:380px;position:relative;z-index:2;display:grid;place-items:center}.dotfield canvas{width:100%;height:100%}
+.visual-caption{position:absolute;bottom:48px;left:48px;right:48px;display:flex;justify-content:space-between;font:9px ui-monospace,monospace;color:#8c8c8c;letter-spacing:.08em}
+.marquee{border-bottom:1px solid var(--line);overflow:hidden}.marquee-track{display:flex;gap:32px;width:max-content;padding:17px 0;animation:move 35s linear infinite;font:10px ui-monospace,monospace;letter-spacing:.16em;color:#a0a0a0}.marquee-track span:after{content:"✳";margin-left:32px;color:#777}
+.section{padding:105px 0}.section-top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:35px}.number{font:10px ui-monospace,monospace;color:#999;letter-spacing:.15em}.section h2{font-size:clamp(38px,5vw,62px);letter-spacing:-.075em;line-height:.98;margin:13px 0 0}.section-top p{max-width:370px;color:#999;font-size:13px;line-height:1.8;margin:0}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:14px}.project{min-height:550px;background:#090909;border:1px solid #292929;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:24px;transition:border-color .3s,transform .3s}.project:hover{border-color:#777;transform:translateY(-4px)}
+.project:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.92) 78%)}
+.project.bank{background:radial-gradient(ellipse at 70% 38%,#14242a 0,transparent 54%),#080a0b}.project.ai{background:radial-gradient(ellipse at 75% 35%,#1d211c 0,transparent 52%),#090a09}
+.project-head,.project-bottom,.project-text{position:relative;z-index:3}.project-head{display:flex;justify-content:space-between;align-items:center}.project-index{font:11px ui-monospace,monospace;color:#aaa}.pill{border:1px solid #444;padding:8px 10px;font:9px ui-monospace,monospace;color:#aaa;letter-spacing:.08em}
+.project img{position:absolute;z-index:1;object-fit:contain;filter:drop-shadow(0 22px 34px rgba(0,0,0,.55));transition:transform .5s}.bank img{width:57%;height:48%;right:3%;top:13%;transform:rotate(8deg)}.bank:hover img{transform:translateY(-10px) rotate(3deg) scale(1.04)}.ai img{width:49%;height:49%;right:4%;top:10%}.ai:hover img{transform:translateY(-9px) scale(1.04)}
+.project-text{max-width:440px}.project h3{font-size:clamp(36px,4vw,48px);letter-spacing:-.07em;margin:0 0 12px}.project p{max-width:370px;color:#aaa;font-size:13px;line-height:1.8;margin:0}.project-bottom{display:flex;justify-content:space-between;align-items:center;gap:15px}.project-state{font:9px ui-monospace,monospace;color:#c5c5c5;letter-spacing:.1em}.project-state:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin:0 8px 1px 0}.soon{font:9px ui-monospace,monospace;color:#777;border:1px solid #333;padding:13px}
+.feature-band{background:#ededeb;color:#080808;padding:70px 0 76px;position:relative;overflow:hidden}.feature-band:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.9%,rgba(0,0,0,.07) 50%,transparent 50.1%),linear-gradient(0deg,transparent 49.9%,rgba(0,0,0,.07) 50%,transparent 50.1%);background-size:80px 80px;opacity:.35}
+.feature-inner{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.feature-inner h2{font-size:clamp(38px,5vw,66px);letter-spacing:-.08em;line-height:.94;margin:15px 0}.feature-inner p{font-size:13px;line-height:1.8;color:#555;max-width:430px}.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.feature-card{min-height:140px;padding:17px;background:#050505;color:#fff;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s}.feature-card:hover{transform:translateY(-4px)}.feature-card b{font:11px ui-monospace,monospace;color:#999}.feature-card strong{font-size:18px;letter-spacing:-.04em}.feature-card small{font-size:10px;color:#999}
+.process{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);margin-top:42px}.process-item{padding:24px 23px 26px;border-right:1px solid var(--line)}.process-item:last-child{border:0}.process-item span{font:10px ui-monospace,monospace;color:#888}.process-item h3{font-size:18px;margin:18px 0 9px}.process-item p{font-size:12px;line-height:1.7;color:#888;margin:0}
+.faq{display:grid;grid-template-columns:.75fr 1.25fr;gap:70px}.faq-list{border-top:1px solid #333}.faq-item{border-bottom:1px solid #333}.faq-q{width:100%;background:none;color:#eee;border:0;text-align:left;padding:22px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px}.faq-q span:last-child{font:18px ui-monospace,monospace;color:#999;transition:transform .25s}.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}.faq-a p{margin:0;padding:0 36px 22px 0;color:#999;font-size:12px;line-height:1.8}.faq-item.open .faq-a{max-height:160px}.faq-item.open .faq-q span:last-child{transform:rotate(45deg);color:var(--green)}
+.contact{padding:72px 0 80px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}.contact h2{font-size:clamp(42px,7vw,82px);letter-spacing:-.085em;margin:0}.contact p{font-size:13px;color:#999;line-height:1.8;margin:17px auto 26px;max-width:430px}
+footer{padding:25px 0 32px}.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px;color:#777;font:9px ui-monospace,monospace;letter-spacing:.06em}.footer-links{display:flex;gap:22px}.footer a:hover{color:var(--green)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.reveal.show{opacity:1;transform:none}.d1{transition-delay:.12s}.d2{transition-delay:.22s}
+@keyframes move{to{transform:translateX(-50%)}}
+@media(max-width:850px){.wrap{width:calc(100% - 42px)}.hero{grid-template-columns:1fr}.hero-copy{padding:80px 0 20px}.hero-visual{height:430px}.projects{grid-template-columns:1fr}.project{min-height:500px}.feature-inner{grid-template-columns:1fr;gap:25px}.faq{grid-template-columns:1fr;gap:30px}.section{padding:80px 0}}
+@media(max-width:560px){.wrap{width:calc(100% - 30px)}header{height:66px}nav{display:none}.system{display:none}.head-cta{font-size:9px;padding:10px}.hero-copy{padding:65px 0 12px}h1{font-size:clamp(52px,15vw,76px)}.hero-visual{height:330px}.visual-frame{inset:15px 0}.visual-label{top:30px;left:25px}.visual-status{top:30px;right:15px}.visual-caption{left:25px;right:25px;bottom:30px}.dotfield{height:290px}.section{padding:70px 0}.section-top{display:block}.section-top p{margin-top:15px}.project{min-height:470px;padding:19px}.bank img{width:60%;height:43%;top:18%}.ai img{width:53%;height:43%;top:16%}.project-bottom{align-items:flex-start;flex-direction:column}.feature-band{padding:58px 0}.feature-card{min-height:125px;padding:13px}.process{grid-template-columns:1fr}.process-item{border-right:0;border-bottom:1px solid var(--line)}.process-item:last-child{border:0}.footer-row{flex-direction:column;align-items:flex-start}.footer-links{gap:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="wrap">
+ <a class="brand" href="#top"><span class="brand-icon">L</span>LUNA PROJECTS</a>
+ <nav><a href="#projects">ПРОЕКТЫ</a><a href="#studio">СТУДИЯ</a><a href="#faq">ВОПРОСЫ</a><a href="#contact">КОНТАКТЫ</a></nav>
+ <div class="head-right"><span class="system">SYSTEM ONLINE</span><a class="head-cta" href="#projects">ОТКРЫТЬ ПРОЕКТЫ ↗</a></div>
+</header>
+<main id="top">
+<section class="wrap hero">
+ <div class="hero-copy reveal show">
+  <div class="eyebrow">INDEPENDENT DIGITAL PROJECTS</div>
+  <h1><span class="pixel">Делаем</span><br><span class="outline">цифровое</span><br>иначе.</h1>
+  <p>Создаём собственные цифровые продукты — от идеи и интерфейса до работающего сервиса. Исследуем технологии, проектируем опыт и постоянно двигаемся дальше.</p>
+  <div class="actions"><a class="btn light" href="#projects">СМОТРЕТЬ ПРОЕКТЫ <span>↘</span></a><a class="btn dark" href="#studio">О НАС <span>↗</span></a></div>
+ </div>
+ <div class="hero-visual reveal d1">
+  <div class="visual-frame"></div><div class="visual-label">LP / CREATIVE SYSTEMS</div><div class="visual-status">● ALL SYSTEMS OPERATIONAL</div>
+  <div class="dotfield"><canvas id="dots" aria-label="Абстрактная точечная 3D-композиция"></canvas></div>
+  <div class="visual-caption"><span>FIG. 001 — CONNECTED IDEAS</span><span>EST. 2026</span></div>
+ </div>
+</section>
+<div class="marquee"><div class="marquee-track"><span>IDEAS INTO PRODUCTS</span><span>DESIGN WITH PURPOSE</span><span>BUILD / TEST / IMPROVE</span><span>DIGITAL EXPERIENCES</span><span>IDEAS INTO PRODUCTS</span><span>DESIGN WITH PURPOSE</span><span>BUILD / TEST / IMPROVE</span><span>DIGITAL EXPERIENCES</span></div></div>
+<section class="wrap section" id="projects">
+ <div class="section-top reveal"><div><div class="number">01 / PROJECTS</div><h2>Выбрали главное<span style="color:var(--green)">.</span></h2></div><p>Два направления Luna Projects. У каждого — собственная задача, характер и путь развития.</p></div>
+ <div class="projects">
+  <article class="project bank reveal">
+   <div class="project-head"><span class="project-index">PROJECT / 001</span><span class="pill">FINTECH · WIP</span></div>
+   <img src="bank.png" alt="Карта Luna Bank" onerror="this.style.display='none'">
+   <div class="project-text"><h3>Luna Bank</h3><p>Концепция цифрового банка с отдельной визуальной системой и интерфейсом для повседневных финансовых задач. Сейчас мы разрабатываем проект.</p></div>
+   <div class="project-bottom"><span class="project-state">В РАЗРАБОТКЕ</span><span class="soon">RUStore · СКОРО</span></div>
+  </article>
+  <article class="project ai reveal d1">
+   <div class="project-head"><span class="project-index">PROJECT / 002</span><span class="pill">ARTIFICIAL INTELLIGENCE</span></div>
+   <img src="luna.png" alt="Логотип Luna AI" onerror="this.style.display='none'">
+   <div class="project-text"><h3>Luna AI</h3><p>ИИ-помощник и сообщество вокруг него. Общайся, задавай вопросы, делись идеями и следи за обновлениями проекта.</p></div>
+   <div class="project-bottom"><span class="project-state">COMMUNITY ONLINE</span><a class="btn light" href="https://discord.gg/uMCmzPdxV" target="_blank" rel="noopener noreferrer">ПЕРЕЙТИ В DISCORD <span>↗</span></a></div>
+  </article>
+ </div>
+</section>
+<section class="feature-band" id="studio">
+ <div class="wrap feature-inner">
+  <div class="reveal"><div class="number">02 / THE STUDIO</div><h2>Технологии.<br>Идеи. Действие.</h2><p>Luna Projects объединяет цифровые продукты под одним именем. Мы уделяем внимание не только тому, как выглядит сервис, но и тому, как он работает и ощущается в использовании.</p><a class="btn dark" href="#contact">СВЯЗАТЬСЯ <span>↗</span></a></div>
+  <div class="feature-grid reveal d1">
+   <div class="feature-card"><b>01 / THINK</b><strong>Идея</strong><small>Понимаем задачу и направление</small></div>
+   <div class="feature-card"><b>02 / DESIGN</b><strong>Дизайн</strong><small>Продумываем опыт и интерфейс</small></div>
+   <div class="feature-card"><b>03 / BUILD</b><strong>Разработка</strong><small>Превращаем концепцию в продукт</small></div>
+   <div class="feature-card"><b>04 / EVOLVE</b><strong>Развитие</strong><small>Улучшаем и расширяем возможности</small></div>
+  </div>
+ </div>
+</section>
+<section class="wrap section">
+ <div class="section-top reveal"><div><div class="number">03 / APPROACH</div><h2>Не ради шума.</h2></div><p>Каждый элемент должен иметь смысл. Никаких случайных функций ради количества — только понятная структура и последовательное развитие.</p></div>
+ <div class="process reveal">
+  <div class="process-item"><span>01 — CLARITY</span><h3>Понятно с первого взгляда</h3><p>Простая навигация, ясные действия и аккуратная визуальная иерархия.</p></div>
+  <div class="process-item"><span>02 — DETAIL</span><h3>Внимание к деталям</h3><p>Микроанимации, состояния интерфейса и адаптация под разные экраны.</p></div>
+  <div class="process-item"><span>03 — PROGRESS</span><h3>Постоянное развитие</h3><p>Проекты растут постепенно: новые функции появляются тогда, когда готовы.</p></div>
+ </div>
+</section>
+<section class="wrap section" id="faq">
+ <div class="faq">
+  <div class="reveal"><div class="number">04 / FAQ</div><h2>Частые<br>вопросы<span style="color:var(--green)">.</span></h2></div>
+  <div class="faq-list reveal d1">
+   <div class="faq-item"><button class="faq-q" aria-expanded="false"><span>Что такое Luna Projects?</span><span>+</span></button><div class="faq-a"><p>Luna Projects — объединение цифровых проектов, включая Luna AI и Luna Bank.</p></div></div>
+   <div class="faq-item"><button class="faq-q" aria-expanded="false"><span>Где попробовать Luna AI?</span><span>+</span></button><div class="faq-a"><p>Перейди по кнопке Luna AI выше — она откроет официальный Discord-пригласительный адрес сообщества.</p></div></div>
+   <div class="faq-item"><button class="faq-q" aria-expanded="false"><span>Когда выйдет Luna Bank?</span><span>+</span></button><div class="faq-a"><p>Luna Bank пока находится в разработке. Дата запуска и ссылка на RuStore будут добавлены после готовности проекта.</p></div></div>
+   <div class="faq-item"><button class="faq-q" aria-expanded="false"><span>Где следить за новостями?</span><span>+</span></button><div class="faq-a"><p>Новости Luna AI можно отслеживать в Discord. Информация о других проектах будет появляться на этой странице.</p></div></div>
+  </div>
+ </div>
+</section>
+<section class="contact" id="contact"><div class="wrap reveal"><div class="number">05 / GET IN TOUCH</div><h2>Есть идея?</h2><p>Следи за развитием проектов Luna и присоединяйся к сообществу.</p><a class="btn light" href="https://discord.gg/uMCmzPdxV" target="_blank" rel="noopener noreferrer">LUNA AI DISCORD <span>↗</span></a></div></section>
+</main>
+<footer class="wrap"><div class="footer-row"><a class="brand" href="#top"><span class="brand-icon">L</span>LUNA PROJECTS</a><div>© 2026 LUNA PROJECTS</div><div class="footer-links"><a href="#projects">PROJECTS</a><a href="#studio">ABOUT</a><a href="https://discord.gg/uMCmzPdxV" target="_blank" rel="noopener noreferrer">DISCORD ↗</a></div></div></footer>
+<script>
+(()=> {
+ const canvas=document.getElementById('dots'); if(canvas){
+  const ctx=canvas.getContext('2d'); let w,h,pts=[],raf;
+  function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);pts=[];
+   const cols=Math.floor(w/11),rows=Math.floor(h/11);
+   for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){let nx=(x-cols/2)/(cols/2),ny=(y-rows/2)/(rows/2);let shape=(nx*nx*1.05+ny*ny*.85);let wave=Math.sin(x*.31+y*.12)*.08;let mask=shape<.72+wave; if(mask)pts.push({x:(x+.5)*w/cols,y:(y+.5)*h/rows,z:Math.sin(x*.23)*Math.cos(y*.17)});}
+  }
+  let t=0;function draw(){ctx.clearRect(0,0,w,h);t+=.012;for(const p of pts){let dx=Math.sin(t+p.x*.012)*3,dy=Math.cos(t+p.y*.014)*4;let a=.24+(p.z+1)*.23;ctx.fillStyle=`rgba(210,225,215,${a})`;ctx.fillRect(p.x+dx,p.y+dy,2.2,2.2);}raf=requestAnimationFrame(draw)}
+  resize();draw();addEventListener('resize',()=>{cancelAnimationFrame(raf);resize();draw()});
+ }
+ const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.12});
+ document.querySelectorAll('.reveal:not(.show)').forEach(el=>io.observe(el));
+ document.querySelectorAll('.faq-q').forEach(btn=>btn.addEventListener('click',()=>{const item=btn.closest('.faq-item'),open=item.classList.toggle('open');btn.setAttribute('aria-expanded',String(open))}));
+})();
+</script>
+</body></html>
